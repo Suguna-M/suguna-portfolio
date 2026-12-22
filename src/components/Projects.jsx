@@ -50,6 +50,14 @@ function ProjectCard({ project, isOpen, onOpen, onHover, cursor }) {
         <h3 className="project__title">{project.title}</h3>
         <p className="project__kind">{project.kind}</p>
         <p className="project__summary">{project.summary}</p>
+        <ul className="project__highlights">
+          {project.outcome.map((item) => (
+            <li key={item.value}>
+              <span className="project__hl-val">{item.value}</span>
+              <span className="project__hl-lbl">{item.label}</span>
+            </li>
+          ))}
+        </ul>
         <ul className="tags">
           {project.stack.map((s) => (
             <li key={s} className="tag">

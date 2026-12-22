@@ -4,7 +4,7 @@ import { education, profile } from '../data/portfolio'
 import { Reveal, SectionLabel } from './Primitives'
 
 function ScrollWord({ children, progress, range }) {
-  const opacity = useTransform(progress, range, [0.16, 1])
+  const opacity = useTransform(progress, range, [0.18, 1])
   return (
     <span className="scroll-word">
       <motion.span style={{ opacity }}>{children}</motion.span>{' '}
@@ -56,36 +56,20 @@ function Counter({ value, suffix, decimals = 0 }) {
 }
 
 export default function About() {
-  const portraitRef = useRef(null)
-  const { scrollYProgress } = useScroll({ target: portraitRef, offset: ['start end', 'end start'] })
-  const letterY = useTransform(scrollYProgress, [0, 1], ['-18%', '18%'])
-  const ringRotate = useTransform(scrollYProgress, [0, 1], [-30, 60])
-
   return (
     <section className="section about" id="about">
       <div className="container">
         <SectionLabel index="01" label="About" />
 
         <div className="about__grid">
-          <Reveal className="about__portrait" y={40}>
-            <div className="portrait" ref={portraitRef}>
-              <motion.svg className="portrait__ring" viewBox="0 0 200 200" style={{ rotate: ringRotate }} aria-hidden="true">
-                <defs>
-                  <path id="ring-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-                </defs>
-                <text>
-                  <textPath href="#ring-path">{profile.ring}</textPath>
-                </text>
-              </motion.svg>
-              <motion.span className="portrait__letter" style={{ y: letterY }} aria-hidden="true">
-                S
-              </motion.span>
-              <div className="portrait__caption">
-                <span>Based in {profile.location}</span>
-                <span>Working worldwide</span>
-              </div>
+          {/* Open, unboxed studio landing floor where the roaming 3D companion pauses on desktop */}
+          <div className="about__open-floor" aria-hidden="true">
+            <div className="about__floor-glow" />
+            <div className="about__floor-mark">
+              <span className="about__floor-ring" />
+              <span className="about__floor-caption">3D Guide · Scroll to roam · Click to greet</span>
             </div>
-          </Reveal>
+          </div>
 
           <div className="about__body">
             <ScrollStatement text={profile.statement} />

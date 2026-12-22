@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react'
 import { MotionConfig } from 'motion/react'
 import { marquee } from './data/portfolio'
 import Nav from './components/Nav'
@@ -10,6 +11,8 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import './App.css'
 
+const RoamingMascot = lazy(() => import('./components/RoamingMascot'))
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
@@ -17,6 +20,9 @@ export default function App() {
         Skip to content
       </a>
       <Nav />
+      <Suspense fallback={null}>
+        <RoamingMascot />
+      </Suspense>
       <main id="main">
         <Hero />
         <Marquee items={marquee} />
